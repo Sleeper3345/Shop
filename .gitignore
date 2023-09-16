@@ -1,6 +1,7 @@
 
 ###> symfony/framework-bundle ###
-/src/.env
+.env
+/log/
 /src/.env.local
 /src/.env.local.php
 /src/.env.*.local
