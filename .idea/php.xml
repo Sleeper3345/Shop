@@ -13,7 +13,6 @@
       <path value="$PROJECT_DIR$/src/vendor/phpunit/phpunit" />
       <path value="$PROJECT_DIR$/src/vendor/monolog/monolog" />
       <path value="$PROJECT_DIR$/src/vendor/friendsofphp/proxy-manager-lts" />
-      <path value="$PROJECT_DIR$/src/vendor/phpstan/phpdoc-parser" />
       <path value="$PROJECT_DIR$/src/vendor/nikic/php-parser" />
       <path value="$PROJECT_DIR$/src/vendor/laminas/laminas-code" />
       <path value="$PROJECT_DIR$/src/vendor/phar-io/manifest" />
@@ -136,6 +135,15 @@
       <path value="$PROJECT_DIR$/src/vendor/gedmo/doctrine-extensions" />
       <path value="$PROJECT_DIR$/src/vendor/behat/transliterator" />
       <path value="$PROJECT_DIR$/src/vendor/stof/doctrine-extensions-bundle" />
+      <path value="$PROJECT_DIR$/src/vendor/phpstan/phpdoc-parser" />
+      <path value="$PROJECT_DIR$/src/vendor/ruflin/elastica" />
+      <path value="$PROJECT_DIR$/src/vendor/react/promise" />
+      <path value="$PROJECT_DIR$/src/vendor/pagerfanta/pagerfanta" />
+      <path value="$PROJECT_DIR$/src/vendor/friendsofsymfony/elastica-bundle" />
+      <path value="$PROJECT_DIR$/src/vendor/elasticsearch/elasticsearch" />
+      <path value="$PROJECT_DIR$/src/vendor/ezimuel/guzzlestreams" />
+      <path value="$PROJECT_DIR$/src/vendor/ezimuel/ringphp" />
+      <path value="$PROJECT_DIR$/src/vendor/nyholm/dsn" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.0" />
