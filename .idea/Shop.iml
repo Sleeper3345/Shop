@@ -13,7 +13,6 @@
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/phpunit/phpunit" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/monolog/monolog" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/friendsofphp/proxy-manager-lts" />
-      <excludeFolder url="file://$MODULE_DIR$/src/vendor/phpstan/phpdoc-parser" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/nikic/php-parser" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/laminas/laminas-code" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/phar-io/manifest" />
@@ -136,6 +135,15 @@
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/gedmo/doctrine-extensions" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/behat/transliterator" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/stof/doctrine-extensions-bundle" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/phpstan/phpdoc-parser" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/ruflin/elastica" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/react/promise" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/pagerfanta/pagerfanta" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/friendsofsymfony/elastica-bundle" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/elasticsearch/elasticsearch" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/ezimuel/guzzlestreams" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/ezimuel/ringphp" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/nyholm/dsn" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

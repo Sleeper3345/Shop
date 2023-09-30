@@ -34,9 +34,23 @@ services:
   db:
     image: postgres
     restart: always
+    volumes:
+      - dbdata:/var/lib/postgresql/data
     environment:
       POSTGRES_USER: ${DB_USER}
       POSTGRES_PASSWORD: ${DB_PASSWORD}
       POSTGRES_DB: ${DB_NAME}
     ports:
       - 5432:5432
+  elasticsearch:
+    image: elasticsearch:${ELASTIC_VERSION}
+    ports:
+      - 9200:9200
+      - 9300:9300
+    environment:
+      - discovery.type=single-node
+      - xpack.security.enabled=false
+
+volumes:
+  dbdata:
+    driver: local
