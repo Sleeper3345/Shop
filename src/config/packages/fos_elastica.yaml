@@ -3,4 +3,9 @@ fos_elastica:
     clients:
         default: { url: '%env(ELASTICSEARCH_URL)%' }
     indexes:
-        app: null
+        bookcategories:
+            properties:
+                name: ~
+            persistence:
+                driver: orm
+                model: App\Entity\Book\BookCategory
