@@ -6,6 +6,7 @@ use Elastica\Util;
 use FOS\ElasticaBundle\Finder\TransformedFinder;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Response;
+use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Annotation\Route;
 
 /**
@@ -23,18 +24,22 @@ class BookCategoryController extends AbstractController
     }
 
     #[Route('/book/category/search', name: 'app_book_category_search')]
-    public function search(TransformedFinder $bookCategoriesFinder): Response
+    public function search(Request $request, TransformedFinder $bookCategoriesFinder): Response
     {
-        $search = Util::escapeTerm('новая');
+        $query = $request->query->get('q');
+
+        $search = Util::escapeTerm($query);
 
         $result = $bookCategoriesFinder->findHybrid($search, 10);
+        $data = [];
 
         foreach ($result as $item) {
-            var_dump($item->getResult());die;
+            $data[] = $item->getResult()->getData();
         }
 
         return $this->render('book_category/search.html.twig', [
-            'controller_name' => 'SearchController',
+            'query' => $query,
+            'data' => $data,
         ]);
     }
 }

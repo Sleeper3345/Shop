@@ -144,6 +144,19 @@
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/ezimuel/guzzlestreams" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/ezimuel/ringphp" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/nyholm/dsn" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/enqueue/rdkafka" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/enqueue/null" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/enqueue/enqueue-bundle" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/enqueue/enqueue" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/enqueue/dsn" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/enqueue/async-event-dispatcher" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/enqueue/amqp-tools" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/queue-interop/queue-interop" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/queue-interop/amqp-interop" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/ramsey/uuid" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/ramsey/collection" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/brick/math" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/sroze/messenger-enqueue-transport" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />

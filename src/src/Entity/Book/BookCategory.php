@@ -13,9 +13,6 @@ use Doctrine\ORM\Mapping as ORM;
 #[ORM\Entity(repositoryClass: BookCategoryRepository::class)]
 class BookCategory
 {
-    public const INDEX_LABEL = 'Список категорий';
-    public const NEW_LABEL = 'Добавление категории';
-
     #[ORM\Id]
     #[ORM\GeneratedValue]
     #[ORM\Column(type: Types::INTEGER)]
@@ -34,6 +31,9 @@ class BookCategory
     #[Gedmo\Timestampable]
     #[ORM\Column(name: 'updated_at', type: Types::DATETIME_MUTABLE)]
     private ?DateTime $updated_at;
+
+    #[ORM\Column(name: 'slug', type: Types::STRING, length: 255)]
+    private string $slug;
 
     public function __construct()
     {
@@ -112,6 +112,18 @@ class BookCategory
         if ($this->books->removeElement($book)) {
             $book->removeCategory($this);
         }
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
 
         return $this;
     }
