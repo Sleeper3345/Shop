@@ -144,6 +144,19 @@
       <path value="$PROJECT_DIR$/src/vendor/ezimuel/guzzlestreams" />
       <path value="$PROJECT_DIR$/src/vendor/ezimuel/ringphp" />
       <path value="$PROJECT_DIR$/src/vendor/nyholm/dsn" />
+      <path value="$PROJECT_DIR$/src/vendor/enqueue/rdkafka" />
+      <path value="$PROJECT_DIR$/src/vendor/enqueue/null" />
+      <path value="$PROJECT_DIR$/src/vendor/enqueue/enqueue-bundle" />
+      <path value="$PROJECT_DIR$/src/vendor/enqueue/enqueue" />
+      <path value="$PROJECT_DIR$/src/vendor/enqueue/dsn" />
+      <path value="$PROJECT_DIR$/src/vendor/enqueue/async-event-dispatcher" />
+      <path value="$PROJECT_DIR$/src/vendor/enqueue/amqp-tools" />
+      <path value="$PROJECT_DIR$/src/vendor/queue-interop/queue-interop" />
+      <path value="$PROJECT_DIR$/src/vendor/queue-interop/amqp-interop" />
+      <path value="$PROJECT_DIR$/src/vendor/ramsey/uuid" />
+      <path value="$PROJECT_DIR$/src/vendor/ramsey/collection" />
+      <path value="$PROJECT_DIR$/src/vendor/brick/math" />
+      <path value="$PROJECT_DIR$/src/vendor/sroze/messenger-enqueue-transport" />
     </include_path>
   </component>
   <component name="PhpProjectSharedConfiguration" php_language_level="8.0" />

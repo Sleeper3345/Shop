@@ -7,6 +7,10 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
+/**
+ * Class BookCategoryCrudController
+ * @package App\Controller\Admin
+ */
 class BookCategoryCrudController extends AbstractCrudController
 {
     /**
@@ -35,9 +39,11 @@ class BookCategoryCrudController extends AbstractCrudController
     public function configureCrud(Crud $crud): Crud
     {
         return $crud->setPageTitle(Crud::PAGE_INDEX,
-            fn() => BookCategory::INDEX_LABEL
+            fn() => 'Список категорий'
         )->setPageTitle(Crud::PAGE_NEW,
-            fn() => BookCategory::NEW_LABEL
+            fn() => 'Добавление категории'
+        )->setPageTitle(Crud::PAGE_EDIT,
+            fn() => 'Редактирование категории'
         );
     }
 }
