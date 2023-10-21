@@ -3,8 +3,8 @@ enqueue:
     transport:
       dsn: "rdkafka://"
       global:
-        group.id: 'myapp'
-        metadata.broker.list: "%env(KAFKA_BROKER_LIST)%"
+        group.id: 'symfony_kafka'
+        metadata.broker.list: "%env(KAFKA_BROKERS)%"
       topic:
         auto.offset.reset: beginning
       commit_async: true
