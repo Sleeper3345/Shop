@@ -3,24 +3,23 @@
 <html>
 <head>
     <meta charset="UTF-8">
-    <title>{% block title %}My Application{% endblock %}</title>
-    {% block stylesheets %}
-        <link rel="stylesheet" type="text/css" href="/css/base.css"/>
-    {% endblock %}
+    <title>{% block title %}Интернет-магазин{% endblock %}</title>
+    <link rel="stylesheet" href="{{ asset('css/styles.css') }}">
 </head>
 <body>
-{% block body %}
-    <div id="sidebar">
-        {% block sidebar %}
-            <ul>
-                <li><a href="{{ path('app_book_category') }}">Home</a></li>
-            </ul>
-        {% endblock %}
+<div class="toolbar">
+    <div class="toolbar_inner">
+        <form class="search-form" action="/search" method="get">
+            <input class="search-input" name="q" placeholder="Поиск..." type="search">
+            <button class="search-button" type="submit"></button>
+        </form>
     </div>
-
-    <div id="content">
-        {% block content %}{% endblock %}
-    </div>
-{% endblock %}
+</div>
+<div class="sidenav stack-top">
+    <a href="{{ path('app_book') }}">Книги</a>
+</div>
+<div class="main">
+    {% block content %}{% endblock %}
+</div>
 </body>
 </html>
