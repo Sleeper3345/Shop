@@ -1,0 +1,44 @@
+{% extends 'base.html.twig' %}
+{% block title %}Интернет-магазин - Книги{% endblock %}
+   {% block content %}
+       <h1>Книги</h1>
+
+       <table>
+           <thead>
+           <tr>
+               <th></th>
+               <th>Название</th>
+           </tr>
+           </thead>
+           <tbody>
+           {% for item in pagination %}
+               <tr>
+                   {% if item.image %}
+                       <td><img src="{{ absolute_url(asset('uploads/images/' ~ item.image)) }}" alt="{{ item.name }}" width="50"/></td>
+                   {% else %}
+                       <td></td>
+                   {% endif %}
+                   <td>{{ item.name }}</td>
+               </tr>
+           {% endfor %}
+           </tbody>
+       </table>
+
+       <div class="pagination">
+           {% if currentPage > 1 %}
+               <a href="{{ path('app_book', {'page': currentPage - 1}) }}">Пред.</a>
+           {% endif %}
+
+           {% for page in 1..maxPages %}
+               {% if page == currentPage %}
+                   <span>{{ page }}</span>
+               {% else %}
+                   <a href="{{ path('app_book', {'page': page}) }}">{{ page }}</a>
+               {% endif %}
+           {% endfor %}
+
+           {% if currentPage < maxPages %}
+               <a href="{{ path('app_book', {'page': currentPage + 1}) }}">След.</a>
+           {% endif %}
+       </div>
+   {% endblock %}

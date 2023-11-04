@@ -10,3 +10,10 @@ fos_elastica:
             persistence:
                 driver: orm
                 model: App\Entity\Book\BookCategory
+        book:
+            properties:
+                name: ~
+                slug: ~
+            persistence:
+                driver: orm
+                model: App\Entity\Book\Book

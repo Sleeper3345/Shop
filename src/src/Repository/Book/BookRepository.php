@@ -36,6 +36,16 @@ class BookRepository extends ServiceEntityRepository
 //        ;
 //    }
 
+    public function getAllPosts($currentPage = 1)
+    {
+        // Create our query
+        $query = $this->createQueryBuilder('p')
+            ->orderBy('p.created_at', 'DESC')
+            ->getQuery();
+
+        return $query;
+    }
+
 //    public function findOneBySomeField($value): ?Book
 //    {
 //        return $this->createQueryBuilder('b')

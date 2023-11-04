@@ -27,3 +27,10 @@ services:
         tags: [ controller.service_arguments ]
         bind:
             FOS\ElasticaBundle\Finder\TransformedFinder $bookCategoriesFinder: '@fos_elastica.finder.bookcategories'
+
+    App\Controller\Search\SearchController:
+        tags: [ controller.service_arguments ]
+        public: true
+        arguments:
+            - '@fos_elastica.finder.book'
+            - '@fos_elastica.finder.bookcategories'

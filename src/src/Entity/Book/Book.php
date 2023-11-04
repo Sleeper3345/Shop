@@ -21,6 +21,9 @@ class Book
     #[ORM\Column(length: 255)]
     private ?string $name = null;
 
+    #[ORM\Column(name: 'slug', type: Types::STRING, length: 255)]
+    private string $slug;
+
     #[ORM\Column]
     private float $price;
 
@@ -62,6 +65,18 @@ class Book
     public function setName(string $name): static
     {
         $this->name = $name;
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(string $slug): static
+    {
+        $this->slug = $slug;
 
         return $this;
     }
