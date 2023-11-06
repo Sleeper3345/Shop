@@ -7,6 +7,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ArrayField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\AssociationField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IntegerField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\NumberField;
@@ -42,6 +43,7 @@ class BookCrudController extends AbstractCrudController
                 ->setUploadDir('public/uploads/images/')
                 ->setUploadedFileNamePattern('book[uuid].[extension]'),
             AssociationField::new('categories', 'Категории'),
+            AssociationField::new('currency', 'Валюта'),
         ];
     }
 

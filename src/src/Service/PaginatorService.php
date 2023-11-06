@@ -2,14 +2,12 @@
 
 namespace App\Service;
 
+use App\Repository\FilterRepository;
 use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
 use Doctrine\ORM\NonUniqueResultException;
 use Doctrine\ORM\NoResultException;
 use JetBrains\PhpStorm\ArrayShape;
-use Knp\Component\Pager\Pagination\PaginationInterface;
-use Knp\Component\Pager\PaginatorInterface;
 use Symfony\Component\HttpFoundation\InputBag;
-use Symfony\Component\HttpFoundation\Request;
 
 /**
  * Class PaginatorService
@@ -17,44 +15,38 @@ use Symfony\Component\HttpFoundation\Request;
  */
 class PaginatorService
 {
-    private ServiceEntityRepository $repository;
+    private const PAGE_LIMIT = 5;
+
+    private FilterRepository $repository;
 
     /**
      * PaginatorService constructor.
-     * @param ServiceEntityRepository $repository
+     * @param FilterRepository $repository
      */
-    public function __construct(ServiceEntityRepository $repository)
+    public function __construct(FilterRepository $repository)
     {
         $this->repository = $repository;
     }
 
     /**
      * @param InputBag $query
+     * @param $searchForm
+     * @param int|null $pageLimit
      * @return array
      * @throws NoResultException
      * @throws NonUniqueResultException
      */
-    #[ArrayShape(['pagination' => "int|mixed|string", 'maxPages' => "float", 'currentPage' => "int"])] public function paginate(InputBag $query): array
+    #[ArrayShape(['pagination' => "int|mixed|string", 'maxPages' => "float", 'currentPage' => "int"])] public function paginate(InputBag $query, $searchForm, int $pageLimit = null): array
     {
         $page = $query->getInt('page', 1);
-        $limit = 10;
+        $limit = $pageLimit ?? static::PAGE_LIMIT;
 
-        $pagination = $this->repository->createQueryBuilder('i')
-            ->orderBy('i.id', 'ASC')
-            ->setFirstResult(($page - 1) * $limit)
-            ->setMaxResults($limit)
-            ->getQuery()
-            ->getResult();
-
-        $totalItems = $this->repository->createQueryBuilder('i')
-            ->select('count(i.id)')
-            ->getQuery()
-            ->getSingleScalarResult();
+        $totalItems = $this->repository->getDataCountByFilters($searchForm);
 
         $maxPages = ceil($totalItems / $limit);
 
         return [
-            'pagination' => $pagination,
+            'pagination' => $this->repository->getDataByFilters($searchForm, $page, $limit),
             'maxPages' => $maxPages,
             'currentPage' => $page,
         ];

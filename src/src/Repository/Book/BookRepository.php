@@ -3,7 +3,11 @@
 namespace App\Repository\Book;
 
 use App\Entity\Book\Book;
-use Doctrine\Bundle\DoctrineBundle\Repository\ServiceEntityRepository;
+use App\Form\Book\BookSearchForm;
+use App\Repository\FilterRepository;
+use Doctrine\ORM\NonUniqueResultException;
+use Doctrine\ORM\NoResultException;
+use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
 
 /**
@@ -14,45 +18,65 @@ use Doctrine\Persistence\ManagerRegistry;
  * @method Book[]    findAll()
  * @method Book[]    findBy(array $criteria, array $orderBy = null, $limit = null, $offset = null)
  */
-class BookRepository extends ServiceEntityRepository
+class BookRepository extends FilterRepository
 {
     public function __construct(ManagerRegistry $registry)
     {
         parent::__construct($registry, Book::class);
     }
 
-//    /**
-//     * @return Book[] Returns an array of Book objects
-//     */
-//    public function findByExampleField($value): array
-//    {
-//        return $this->createQueryBuilder('b')
-//            ->andWhere('b.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->orderBy('b.id', 'ASC')
-//            ->setMaxResults(10)
-//            ->getQuery()
-//            ->getResult()
-//        ;
-//    }
-
-    public function getAllPosts($currentPage = 1)
+    /**
+     * @param BookSearchForm|null $searchForm
+     * @param int $page
+     * @param int $limit
+     * @return mixed
+     */
+    public function getDataByFilters($searchForm, int $page, int $limit): mixed
     {
-        // Create our query
-        $query = $this->createQueryBuilder('p')
-            ->orderBy('p.created_at', 'DESC')
-            ->getQuery();
+        $paginationQuery = $this->createQueryBuilder('i')
+            ->orderBy('i.id', 'DESC')
+            ->setFirstResult(($page - 1) * $limit)
+            ->setMaxResults($limit);
+
+        if ($searchForm) {
+            $paginationQuery = $this->applyFilter($paginationQuery, $searchForm);
+        }
+
+        return $paginationQuery->getQuery()
+            ->getResult();
+    }
+
+    /**
+     * @param BookSearchForm|null $searchForm
+     * @return string|int|bool|float|null
+     * @throws NoResultException
+     * @throws NonUniqueResultException
+     */
+    public function getDataCountByFilters($searchForm): string|int|bool|null|float
+    {
+        $totalItemsQuery = $this->createQueryBuilder('i')
+            ->select('count(i.id)');
+
+        if ($searchForm) {
+            $totalItemsQuery = $this->applyFilter($totalItemsQuery, $searchForm);
+        }
+
+        return $totalItemsQuery->getQuery()
+            ->getSingleScalarResult();
+    }
+
+    /**
+     * @param QueryBuilder $query
+     * @param BookSearchForm $searchForm
+     * @return QueryBuilder
+     */
+    private function applyFilter(QueryBuilder $query, BookSearchForm $searchForm): QueryBuilder
+    {
+        if ($searchForm->getName()) {
+            $query->andWhere($query->expr()->like('i.name', ':name'))
+                ->setParameter(':name', '%' . $searchForm->getName() . '%');
+        }
 
         return $query;
     }
-
-//    public function findOneBySomeField($value): ?Book
-//    {
-//        return $this->createQueryBuilder('b')
-//            ->andWhere('b.exampleField = :val')
-//            ->setParameter('val', $value)
-//            ->getQuery()
-//            ->getOneOrNullResult()
-//        ;
-//    }
 }
