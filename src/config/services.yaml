@@ -23,14 +23,27 @@ services:
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
 
-    App\Controller\Book\BookCategoryController:
-        tags: [ controller.service_arguments ]
-        bind:
-            FOS\ElasticaBundle\Finder\TransformedFinder $bookCategoriesFinder: '@fos_elastica.finder.bookcategories'
-
-    App\Controller\Search\SearchController:
-        tags: [ controller.service_arguments ]
-        public: true
+    App\Search\Elastica\MultiIndex:
         arguments:
-            - '@fos_elastica.finder.book'
-            - '@fos_elastica.finder.bookcategories'
+            $name: 'book'
+        calls:
+            - [ addIndices, [ [ '@fos_elastica.index.bookcategories', '@fos_elastica.index.book' ] ] ]
+
+    Elastica\SearchableInterface: '@App\Search\Elastica\MultiIndex'
+
+    #FOS\ElasticaBundle\Transformer\ElasticaToModelTransformerCollection:
+    App\Search\Transformer\ElasticaToModelTransformerCollection:
+        arguments:
+            - {
+                bookcategories: '@fos_elastica.elastica_to_model_transformer.bookcategories',
+                book: '@fos_elastica.elastica_to_model_transformer.book'
+            }
+
+    FOS\ElasticaBundle\Transformer\ElasticaToModelTransformerInterface: '@App\Search\Transformer\ElasticaToModelTransformerCollection'
+
+    FOS\ElasticaBundle\Finder\TransformedFinder: ~
+      #arguments:
+    #    - '@App\Search\Elastica\MultiIndex'
+    #    - '@App\Search\Transformer\ElasticaToModelTransformerCollection'
+
+    FOS\ElasticaBundle\Finder\PaginatedFinderInterface: '@FOS\ElasticaBundle\Finder\TransformedFinder'

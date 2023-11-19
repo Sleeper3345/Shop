@@ -5,9 +5,19 @@
 
 {% block content %}
     <h2>Результаты поиска по запросу "{{ query }}"</h2>
-    <div class="example-wrapper">
+
+    <table class="index-list">
+        <thead>
+        <tr>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
         {% for item in data %}
-            <a href="view/{{ item.slug }}">{{ item.name }}</a>
+            <tr>
+                <td><a href="view/{{ item.slug }}">{{ item.name }}</a></td>
+            </tr>
         {% endfor %}
-    </div>
+        </tbody>
+    </table>
 {% endblock %}

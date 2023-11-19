@@ -2,6 +2,7 @@
 
 namespace App\Controller\Search;
 
+use App\Repository\Search\SearchRepository;
 use Elastica\Util;
 use FOS\ElasticaBundle\Finder\TransformedFinder;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -15,34 +16,28 @@ use Symfony\Component\Routing\Annotation\Route;
  */
 class SearchController extends AbstractController
 {
-    protected $finder;
+    protected SearchRepository $searchRepository;
 
     /**
      * SearchController constructor.
-     * @param TransformedFinder $finder
+     * @param SearchRepository $searchRepository
      */
-    public function __construct(TransformedFinder $finder)
+    public function __construct(SearchRepository $searchRepository)
     {
-        $this->finder = $finder;
+        $this->searchRepository = $searchRepository;
     }
 
     #[Route('/search', name: 'app_search')]
     public function search(Request $request): Response
     {
         $query = $request->query->get('q');
+        $page = $request->query->get('page') ?? 1;
 
-        $search = Util::escapeTerm($query);
-
-        $result = $this->finder->findHybrid($search, 10);
-        $data = [];
-
-        foreach ($result as $item) {
-            $data[] = $item->getResult()->getData();
-        }
+        $data = $this->searchRepository->search($query, $page);
 
         return $this->render('search/index.html.twig', [
             'query' => $query,
-            'data' => $data,
+            'data' => $data->getCurrentPageResults(),
         ]);
     }
 }
