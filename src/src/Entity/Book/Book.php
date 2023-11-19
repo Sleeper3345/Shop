@@ -2,6 +2,7 @@
 
 namespace App\Entity\Book;
 
+use App\Entity\Currency\Currency;
 use App\Repository\Book\BookRepository;
 use DateTime;
 use Doctrine\Common\Collections\ArrayCollection;
@@ -9,6 +10,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Gedmo\Mapping\Annotation as Gedmo;
+use JetBrains\PhpStorm\Pure;
 
 #[ORM\Entity(repositoryClass: BookRepository::class)]
 class Book
@@ -19,9 +21,9 @@ class Book
     private int $id;
 
     #[ORM\Column(length: 255)]
-    private ?string $name = null;
+    private string $name;
 
-    #[ORM\Column(name: 'slug', type: Types::STRING, length: 255)]
+    #[ORM\Column(length: 255)]
     private string $slug;
 
     #[ORM\Column]
@@ -47,7 +49,11 @@ class Book
     #[ORM\Column(name: 'updated_at', type: Types::DATETIME_MUTABLE)]
     private ?DateTime $updated_at;
 
-    public function __construct()
+    #[ORM\ManyToOne]
+    #[ORM\JoinColumn(nullable: false)]
+    private Currency $currency;
+
+    #[Pure] public function __construct()
     {
         $this->categories = new ArrayCollection();
     }
@@ -57,7 +63,7 @@ class Book
         return $this->id;
     }
 
-    public function getName(): ?string
+    public function getName(): string
     {
         return $this->name;
     }
@@ -173,6 +179,18 @@ class Book
     public function setImage(?string $image): static
     {
         $this->image = $image;
+
+        return $this;
+    }
+
+    public function getCurrency(): Currency
+    {
+        return $this->currency;
+    }
+
+    public function setCurrency(Currency $currency): static
+    {
+        $this->currency = $currency;
 
         return $this;
     }
