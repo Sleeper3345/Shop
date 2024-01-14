@@ -35,6 +35,7 @@ class BookCrudController extends AbstractCrudController
     {
         return [
             TextField::new('name', 'Название'),
+            TextField::new('slug', 'Символьный код'),
             NumberField::new('price', 'Цена'),
             IntegerField::new('pages_count', 'Количество страниц'),
             TextField::new('year', 'Год'),

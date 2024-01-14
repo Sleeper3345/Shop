@@ -1,0 +1,17 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ product.name }}{% endblock %}
+
+{% block content %}
+    <h1>{{ product.name }}</h1>
+    <div class="image-container">
+        {% if product.image %}
+            <img src="{{ absolute_url(asset('uploads/images/' ~ product.image)) }}" alt="{{ product.name }}"
+                 width="250"/>
+        {% endif %}
+        <div class="text-container">
+            <p>Цена: {{ product.price }}{% if product.currency.symbol is not null %}{{ product.currency.symbol }}{% else %}{{ ' ' ~ product.currency.iso }}{% endif %}</p>
+            <p>Вес: {{ product.weight }}</p>
+        </div>
+    </div>
+{% endblock %}

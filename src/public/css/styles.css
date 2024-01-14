@@ -149,3 +149,39 @@ table.index-list td:first-child {
     display: inline;
     margin-right: 5px;
 }
+
+input.form-search-control {
+    width: 100%;
+    padding: 12px 20px;
+    margin: 8px 0;
+    box-sizing: border-box;
+}
+
+[type=submit].form-search-control {
+    background-color: #4CAF50;
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    text-decoration: none;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+.form-search-control-reset {
+    background-color: #cd0d25;
+    border: none;
+    color: white;
+    padding: 16px 32px;
+    text-decoration: none;
+    margin: 4px 2px;
+    cursor: pointer;
+}
+
+.image-container {
+    display: flex;
+    align-items: center;
+}
+
+.text-container {
+    margin-left: 20px;
+}
