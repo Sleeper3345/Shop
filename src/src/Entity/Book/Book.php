@@ -58,6 +58,14 @@ class Book
         $this->categories = new ArrayCollection();
     }
 
+    /**
+     * @return string
+     */
+    public function getPageName(): string
+    {
+        return 'book';
+    }
+
     public function getId(): ?int
     {
         return $this->id;

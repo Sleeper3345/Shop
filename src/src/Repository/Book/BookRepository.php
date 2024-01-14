@@ -26,6 +26,20 @@ class BookRepository extends FilterRepository
     }
 
     /**
+     * @param string $slug
+     * @return Book|null
+     * @throws NonUniqueResultException
+     */
+    public function getBySlug(string $slug): ?Book
+    {
+        return $this->createQueryBuilder('i')
+            ->where('i.slug = :slug')
+            ->setParameter(':slug', $slug)
+            ->getQuery()
+            ->getOneOrNullResult();
+    }
+
+    /**
      * @param BookSearchForm|null $searchForm
      * @param int $page
      * @param int $limit
@@ -75,6 +89,16 @@ class BookRepository extends FilterRepository
         if ($searchForm->getName()) {
             $query->andWhere($query->expr()->like('i.name', ':name'))
                 ->setParameter(':name', '%' . $searchForm->getName() . '%');
+        }
+
+        if ($searchForm->getYearFrom()) {
+            $query->andWhere('i.year >= :year_from')
+                ->setParameter(':year_from', $searchForm->getYearFrom());
+        }
+
+        if ($searchForm->getYearTo()) {
+            $query->andWhere('i.year <= :year_to')
+                ->setParameter(':year_to', $searchForm->getYearTo());
         }
 
         return $query;

@@ -25,9 +25,9 @@ services:
 
     App\Search\Elastica\MultiIndex:
         arguments:
-            $name: 'book'
+            $name: 'multi'
         calls:
-            - [ addIndices, [ [ '@fos_elastica.index.bookcategories', '@fos_elastica.index.book' ] ] ]
+            - [ addIndices, [ [ '@fos_elastica.index.book', '@fos_elastica.index.product' ] ] ]
 
     Elastica\SearchableInterface: '@App\Search\Elastica\MultiIndex'
 
@@ -35,8 +35,8 @@ services:
     App\Search\Transformer\ElasticaToModelTransformerCollection:
         arguments:
             - {
-                bookcategories: '@fos_elastica.elastica_to_model_transformer.bookcategories',
-                book: '@fos_elastica.elastica_to_model_transformer.book'
+                book: '@fos_elastica.elastica_to_model_transformer.book',
+                product: '@fos_elastica.elastica_to_model_transformer.product'
             }
 
     FOS\ElasticaBundle\Transformer\ElasticaToModelTransformerInterface: '@App\Search\Transformer\ElasticaToModelTransformerCollection'

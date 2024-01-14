@@ -5,6 +5,10 @@
 
        {{ form_start(form, {'action': path('app_book'), 'method': 'GET'}) }}
        {{ form_widget(form) }}
+       <div class="row">
+           <button type="submit" value="save" class="form-search-control">Поиск</button>
+           <a class="button form-search-control-reset" href="{{ path('app_book') }}">Сбросить фильтр</a>
+       </div>
        {{ form_end(form) }}
 
        <table class="index-list">
@@ -14,6 +18,7 @@
                <th>Название</th>
                <th>Год</th>
                <th>Цена</th>
+               <th></th>
            </tr>
            </thead>
            <tbody>
@@ -28,6 +33,7 @@
                    <td>{{ item.name }}</td>
                    <td>{{ item.year }}</td>
                    <td>{{ item.price }}{% if item.currency.symbol is not null %}{{ item.currency.symbol }}{% else %}{{ ' ' ~ item.currency.iso }}{% endif %}</td>
+                   <td><a href="{{ path('app_book_view', {'slug': item.slug}) }}">Просмотр</a></td>
                </tr>
            {% endfor %}
            </tbody>

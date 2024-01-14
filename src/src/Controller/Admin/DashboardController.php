@@ -5,6 +5,7 @@ namespace App\Controller\Admin;
 use App\Entity\Book\Book;
 use App\Entity\Book\BookCategory;
 use App\Entity\Currency\Currency;
+use App\Entity\Product\Product;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
@@ -40,6 +41,10 @@ class DashboardController extends AbstractDashboardController
 
         yield MenuItem::subMenu('Валюты', 'fa fa-money')->setSubItems([
             MenuItem::linkToCrud('Валюты', 'fa fa-money', Currency::class),
+        ]);
+
+        yield MenuItem::subMenu('Продукты', 'fa fa-folder')->setSubItems([
+            MenuItem::linkToCrud('Продукты', 'fa fa-folder', Product::class),
         ]);
     }
 }

@@ -23,6 +23,7 @@ class BookController extends AbstractController
             'action' => $this->generateUrl('app_book'),
             'method' => 'GET',
         ]);
+
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
@@ -37,5 +38,13 @@ class BookController extends AbstractController
             ['form' => $form->createView()],
             $paginatorService->paginate($request->query, $searchForm)
         ));
+    }
+
+    #[Route('/book/view/{slug}', name: 'app_book_view')]
+    public function view(string $slug, BookRepository $repository): Response
+    {
+        return $this->render('book/view.html.twig', [
+            'book' => $repository->getBySlug($slug),
+        ]);
     }
 }

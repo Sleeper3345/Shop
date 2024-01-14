@@ -10,7 +10,7 @@ use Doctrine\ORM\Mapping as ORM;
  */
 class BookSearchForm
 {
-    #[ORM\Column(length: 255, nullable: true)]
+    #[ORM\Column(name: "Название", length: 255, nullable: true)]
     private ?string $name = null;
 
     #[ORM\Column(length: 4, nullable: true)]
@@ -19,7 +19,7 @@ class BookSearchForm
     #[ORM\Column(length: 4, nullable: true)]
     private ?string $year_to = null;
 
-    public function getName(): string
+    public function getName(): ?string
     {
         return $this->name;
     }

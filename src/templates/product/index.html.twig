@@ -1,0 +1,59 @@
+{% extends 'base.html.twig' %}
+{% block title %}Интернет-магазин - Продукты{% endblock %}
+   {% block content %}
+       <h1>Продукты</h1>
+
+       {{ form_start(form, {'action': path('app_product'), 'method': 'GET'}) }}
+       {{ form_widget(form) }}
+       <div class="row">
+           <button type="submit" value="save" class="form-search-control">Поиск</button>
+           <a class="button form-search-control-reset" href="{{ path('app_product') }}">Сбросить фильтр</a>
+       </div>
+       {{ form_end(form) }}
+
+       <table class="index-list">
+           <thead>
+           <tr>
+               <th></th>
+               <th>Название</th>
+               <th>Вес</th>
+               <th>Цена</th>
+               <th></th>
+           </tr>
+           </thead>
+           <tbody>
+           {% for item in pagination %}
+               <tr>
+                   {% if item.image %}
+                       <td><img src="{{ absolute_url(asset('uploads/images/' ~ item.image)) }}" alt="{{ item.name }}"
+                                width="250"/></td>
+                   {% else %}
+                       <td></td>
+                   {% endif %}
+                   <td>{{ item.name }}</td>
+                   <td>{{ item.weight }}</td>
+                   <td>{{ item.price }}{% if item.currency.symbol is not null %}{{ item.currency.symbol }}{% else %}{{ ' ' ~ item.currency.iso }}{% endif %}</td>
+                   <td><a href="{{ path('app_product_view', {'slug': item.slug}) }}">Просмотр</a></td>
+               </tr>
+           {% endfor %}
+           </tbody>
+       </table>
+
+       <div class="pagination">
+           {% if currentPage > 1 %}
+               <li><a href="{{ path('app_product', {'page': currentPage - 1}) }}">Пред.</a></li>
+           {% endif %}
+
+           {% for page in 1..maxPages %}
+               {% if page == currentPage %}
+                   <span>{{ page }}</span>
+               {% else %}
+                   <li><a href="{{ path('app_product', {'page': page}) }}">{{ page }}</a></li>
+               {% endif %}
+           {% endfor %}
+
+           {% if currentPage < maxPages %}
+               <li><a href="{{ path('app_product', {'page': currentPage + 1}) }}">След.</a></li>
+           {% endif %}
+       </div>
+   {% endblock %}

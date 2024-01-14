@@ -15,7 +15,7 @@
         <tbody>
         {% for item in data %}
             <tr>
-                <td><a href="view/{{ item.slug }}">{{ item.name }}</a></td>
+                <td><a href="{{ item.pageName }}/view/{{ item.slug }}">{{ item.name }}</a></td>
             </tr>
         {% endfor %}
         </tbody>
