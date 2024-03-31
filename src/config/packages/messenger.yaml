@@ -1,11 +1,5 @@
 framework:
     messenger:
         transports:
-            async: 'doctrine://default?queue_name=async'
-            kafka:
-                dsn: '%env(MESSENGER_TRANSPORT_DSN)%'
+            async: '%env(MESSENGER_TRANSPORT_DSN)%'
         routing:
-            App\Message\MyMessage: kafka
-
-            # Route your messages to the transports
-            # 'App\Message\YourMessage': async
