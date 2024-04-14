@@ -14,6 +14,7 @@
         "doctrine/doctrine-migrations-bundle": "^3.2",
         "doctrine/orm": "^2.16",
         "easycorp/easyadmin-bundle": "^4",
+        "enqueue/amqp-bunny": "^0.10.19",
         "enqueue/async-event-dispatcher": "*",
         "enqueue/enqueue-bundle": "*",
         "enqueue/rdkafka": "*",

@@ -1,11 +1,4 @@
 enqueue:
   default:
-    transport:
-      dsn: "rdkafka://"
-      global:
-        group.id: 'symfony_kafka'
-        metadata.broker.list: "%env(KAFKA_BROKERS)%"
-      topic:
-        auto.offset.reset: beginning
-      commit_async: true
+    transport: '%env(MESSENGER_TRANSPORT_DSN)%'
     client: ~

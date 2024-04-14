@@ -32,7 +32,6 @@
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/doctrine/event-manager" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/doctrine/inflector" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/doctrine/instantiator" />
-      <excludeFolder url="file://$MODULE_DIR$/src/vendor/doctrine/lexer" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/doctrine/migrations" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/doctrine/orm" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/doctrine/persistence" />
@@ -136,7 +135,6 @@
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/behat/transliterator" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/stof/doctrine-extensions-bundle" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/phpstan/phpdoc-parser" />
-      <excludeFolder url="file://$MODULE_DIR$/src/vendor/ruflin/elastica" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/react/promise" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/pagerfanta/pagerfanta" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/friendsofsymfony/elastica-bundle" />
@@ -158,6 +156,11 @@
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/brick/math" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/sroze/messenger-enqueue-transport" />
       <excludeFolder url="file://$MODULE_DIR$/src/vendor/twbs/bootstrap" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/doctrine/lexer" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/ruflin/elastica" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/bunny/bunny" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/enqueue/amqp-bunny" />
+      <excludeFolder url="file://$MODULE_DIR$/src/vendor/react/event-loop" />
     </content>
     <orderEntry type="inheritedJdk" />
     <orderEntry type="sourceFolder" forTests="false" />
