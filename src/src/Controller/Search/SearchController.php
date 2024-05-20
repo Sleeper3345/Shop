@@ -3,8 +3,6 @@
 namespace App\Controller\Search;
 
 use App\Repository\Search\SearchRepository;
-use Elastica\Util;
-use FOS\ElasticaBundle\Finder\TransformedFinder;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;

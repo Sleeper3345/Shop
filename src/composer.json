@@ -7,6 +7,9 @@
     "prefer-stable": true,
     "require": {
         "php": ">=8.0.2",
+        "ext-curl": "*",
+        "ext-json": "*",
+        "ext-rdkafka": "*",
         "ext-ctype": "*",
         "ext-iconv": "*",
         "doctrine/annotations": "^2.0",
