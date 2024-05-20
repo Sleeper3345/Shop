@@ -12,14 +12,6 @@ use Symfony\Component\Routing\Annotation\Route;
 
 class KafkaController extends AbstractController
 {
-    #[Route('/kafka', name: 'app_kafka')]
-    public function index(): Response
-    {
-        return $this->render('kafka/kafka/index.html.twig', [
-            'controller_name' => 'KafkaController',
-        ]);
-    }
-
     #[Route('/kafka/send', name: 'app_kafka_send')]
     public function send(Request $request): Response
     {
