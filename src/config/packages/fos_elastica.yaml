@@ -4,18 +4,60 @@ fos_elastica:
         default: { url: '%env(ELASTICSEARCH_URL)%' }
     indexes:
         book:
+            settings:
+                index:
+                    analysis:
+                        filter:
+                            russian_stop:
+                                type: stop
+                                stopwords: "_russian_"
+                            russian_keywords:
+                                type: keyword_marker
+                                keywords: []
+                            russian_stemmer:
+                                type: stemmer
+                                language: russian
+                        analyzer:
+                            custom_russian_analyzer:
+                                type: custom
+                                tokenizer: standard
+                                filter: [lowercase, russian_stop, russian_keywords, russian_stemmer]
             properties:
-                name: ~
-                slug: ~
+                name:
+                    type: text
+                    analyzer: custom_russian_analyzer
+                slug:
+                    type: keyword
             persistence:
                 driver: orm
                 model: App\Entity\Book\Book
                 provider: ~
                 finder: ~
         product:
+            settings:
+                index:
+                    analysis:
+                        filter:
+                            russian_stop:
+                                type: stop
+                                stopwords: "_russian_"
+                            russian_keywords:
+                                type: keyword_marker
+                                keywords: []
+                            russian_stemmer:
+                                type: stemmer
+                                language: russian
+                        analyzer:
+                            custom_russian_analyzer:
+                                type: custom
+                                tokenizer: standard
+                                filter: [lowercase, russian_stop, russian_keywords, russian_stemmer]
             properties:
-                name: ~
-                slug: ~
+                name:
+                    type: text
+                    analyzer: custom_russian_analyzer
+                slug:
+                    type: keyword
             persistence:
                 driver: orm
                 model: App\Entity\Product\Product
